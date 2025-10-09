@@ -195,6 +195,10 @@ def living_figures_tab(enable_climate: bool, enable_ai: bool):
     
     st.header("📊 Living Figures & Real-time Data")
     
+    # Initialize data sources and figure generator
+    data_sources = DataSourceRegistry()
+    figure_generator = LivingFigureGenerator()
+    
     # Climate Figures
     if enable_climate:
         st.subheader("🌡️ Climate Science Figures")
@@ -203,18 +207,60 @@ def living_figures_tab(enable_climate: bool, enable_ai: bool):
         
         with col1:
             if st.button("🌡️ Global Temperature", use_container_width=True):
-                st.info("Loading temperature data...")
-                # TODO: Implement temperature figure
+                with st.spinner("Loading temperature data..."):
+                    try:
+                        # Update data sources
+                        data_sources.update_all_sources()
+                        climate_data = data_sources.get_climate_data()
+                        
+                        if 'temperature_nasa' in climate_data and climate_data['temperature_nasa']:
+                            # Create temperature figure
+                            temp_figure = figure_generator.create_climate_figure("temperature", climate_data['temperature_nasa'])
+                            
+                            st.success(f"✅ Loaded {len(climate_data['temperature_nasa'])} temperature data points")
+                            
+                            # Display the figure
+                            st.subheader("🌡️ Global Surface Temperature Anomaly")
+                            st.components.v1.html(temp_figure.html_content, height=500)
+                            
+                            # Show data info
+                            latest = climate_data['temperature_nasa'][-1]
+                            st.info(f"📊 Latest: {latest.value}°C ({latest.timestamp.strftime('%Y-%m-%d')})")
+                        else:
+                            st.error("❌ No temperature data available")
+                    except Exception as e:
+                        st.error(f"❌ Error loading temperature data: {e}")
         
         with col2:
             if st.button("🌍 CO₂ Concentration", use_container_width=True):
-                st.info("Loading CO₂ data...")
-                # TODO: Implement CO₂ figure
+                with st.spinner("Loading CO₂ data..."):
+                    try:
+                        # Update data sources
+                        data_sources.update_all_sources()
+                        climate_data = data_sources.get_climate_data()
+                        
+                        if 'co2_noaa' in climate_data and climate_data['co2_noaa']:
+                            # Create CO2 figure
+                            co2_figure = figure_generator.create_climate_figure("co2", climate_data['co2_noaa'])
+                            
+                            st.success(f"✅ Loaded {len(climate_data['co2_noaa'])} CO₂ data points")
+                            
+                            # Display the figure
+                            st.subheader("🌍 Atmospheric CO₂ Concentration")
+                            st.components.v1.html(co2_figure.html_content, height=500)
+                            
+                            # Show data info
+                            latest = climate_data['co2_noaa'][-1]
+                            st.info(f"📊 Latest: {latest.value} {latest.unit} ({latest.timestamp.strftime('%Y-%m-%d')})")
+                        else:
+                            st.error("❌ No CO₂ data available")
+                    except Exception as e:
+                        st.error(f"❌ Error loading CO₂ data: {e}")
         
         with col3:
             if st.button("🌊 Sea Level Rise", use_container_width=True):
-                st.info("Loading sea level data...")
-                # TODO: Implement sea level figure
+                st.info("🌊 Sea level data source not yet implemented")
+                st.info("This will be added in the next update")
     
     # AI Figures
     if enable_ai:
@@ -224,18 +270,77 @@ def living_figures_tab(enable_climate: bool, enable_ai: bool):
         
         with col1:
             if st.button("📈 ImageNet Accuracy", use_container_width=True):
-                st.info("Loading ImageNet data...")
-                # TODO: Implement ImageNet figure
+                with st.spinner("Loading ImageNet data..."):
+                    try:
+                        # Update data sources
+                        data_sources.update_all_sources()
+                        ai_data = data_sources.get_ai_data()
+                        
+                        if 'imagenet_pwc' in ai_data and ai_data['imagenet_pwc']:
+                            # Create ImageNet figure
+                            imagenet_figure = figure_generator.create_ai_figure("imagenet_accuracy", ai_data['imagenet_pwc'])
+                            
+                            st.success(f"✅ Loaded {len(ai_data['imagenet_pwc'])} ImageNet data points")
+                            
+                            # Display the figure
+                            st.subheader("📈 ImageNet Classification Accuracy Evolution")
+                            st.components.v1.html(imagenet_figure.html_content, height=500)
+                            
+                            # Show data info
+                            latest = ai_data['imagenet_pwc'][-1]
+                            st.info(f"📊 Latest: {latest.model_name} ({latest.accuracy}% accuracy)")
+                        else:
+                            st.error("❌ No ImageNet data available")
+                    except Exception as e:
+                        st.error(f"❌ Error loading ImageNet data: {e}")
         
         with col2:
             if st.button("🏗️ Architecture Evolution", use_container_width=True):
-                st.info("Loading architecture data...")
-                # TODO: Implement architecture figure
+                with st.spinner("Loading architecture data..."):
+                    try:
+                        # Update data sources
+                        data_sources.update_all_sources()
+                        ai_data = data_sources.get_ai_data()
+                        
+                        if 'imagenet_pwc' in ai_data and ai_data['imagenet_pwc']:
+                            # Create architecture figure
+                            arch_figure = figure_generator.create_ai_figure("architecture_evolution", ai_data['imagenet_pwc'])
+                            
+                            st.success(f"✅ Loaded {len(ai_data['imagenet_pwc'])} architecture data points")
+                            
+                            # Display the figure
+                            st.subheader("🏗️ Neural Architecture Evolution")
+                            st.components.v1.html(arch_figure.html_content, height=500)
+                            
+                            # Show data info
+                            latest = ai_data['imagenet_pwc'][-1]
+                            st.info(f"📊 Latest: {latest.model_name} ({latest.parameters:,} parameters)")
+                        else:
+                            st.error("❌ No architecture data available")
+                    except Exception as e:
+                        st.error(f"❌ Error loading architecture data: {e}")
         
         with col3:
             if st.button("📚 Citation Network", use_container_width=True):
-                st.info("Loading citation data...")
-                # TODO: Implement citation figure
+                with st.spinner("Loading citation data..."):
+                    try:
+                        # Update data sources
+                        data_sources.update_all_sources()
+                        ai_data = data_sources.get_ai_data()
+                        
+                        if 'semantic_scholar' in ai_data and ai_data['semantic_scholar']:
+                            # Create citation figure
+                            citation_figure = figure_generator.create_ai_figure("citation_network", ai_data['semantic_scholar'])
+                            
+                            st.success(f"✅ Loaded {len(ai_data['semantic_scholar'])} citation data points")
+                            
+                            # Display the figure
+                            st.subheader("📚 Citation Network Growth")
+                            st.components.v1.html(citation_figure.html_content, height=500)
+                        else:
+                            st.error("❌ No citation data available")
+                    except Exception as e:
+                        st.error(f"❌ Error loading citation data: {e}")
     
     # Data Status
     st.subheader("📊 Data Status")
