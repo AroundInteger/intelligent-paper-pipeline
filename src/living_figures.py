@@ -296,7 +296,7 @@ class LivingFigureGenerator:
         # Convert data points to DataFrame
         df = pd.DataFrame([
             {
-                'year': point.timestamp.year,
+                'year': point.timestamp.year if hasattr(point, 'timestamp') else 2024,
                 'citations': point.citations if hasattr(point, 'citations') else 0,
                 'paper': point.title if hasattr(point, 'title') else f"Paper {i}"
             }
