@@ -28,6 +28,7 @@ try:
     from src.pdf_processor import PDFProcessor
     from src.data_sources import DataSourceRegistry
     from src.living_figures import LivingFigureGenerator
+from src.enhanced_figures import EnhancedFigureGenerator
     from src.ai_analyzer import AIAnalyzer
     from src.utils.visualization import create_dashboard
 except ImportError as e:
@@ -195,9 +196,10 @@ def living_figures_tab(enable_climate: bool, enable_ai: bool):
     
     st.header("📊 Living Figures & Real-time Data")
     
-    # Initialize data sources and figure generator
+    # Initialize data sources and figure generators
     data_sources = DataSourceRegistry()
     figure_generator = LivingFigureGenerator()
+    enhanced_generator = EnhancedFigureGenerator()
     
     # Climate Figures
     if enable_climate:
@@ -214,18 +216,33 @@ def living_figures_tab(enable_climate: bool, enable_ai: bool):
                         climate_data = data_sources.get_climate_data()
                         
                         if 'temperature_nasa' in climate_data and climate_data['temperature_nasa']:
-                            # Create temperature figure
-                            temp_figure = figure_generator.create_climate_figure("temperature", climate_data['temperature_nasa'])
+                            # Create enhanced temperature figure with time series analysis
+                            temp_figure = enhanced_generator.create_standardized_climate_figure(
+                                "temperature", 
+                                climate_data['temperature_nasa'],
+                                time_periods=['all', 'recent_10_years', 'recent_5_years', 'recent_2_years']
+                            )
                             
                             st.success(f"✅ Loaded {len(climate_data['temperature_nasa'])} temperature data points")
                             
-                            # Display the figure
-                            st.subheader("🌡️ Global Surface Temperature Anomaly")
-                            st.components.v1.html(temp_figure.html_content, height=500)
+                            # Display enhanced figure
+                            st.subheader("🌡️ Global Surface Temperature Anomaly - Enhanced Analysis")
+                            st.components.v1.html(temp_figure.html_content, height=800)
                             
-                            # Show data info
+                            # Show enhanced data info
                             latest = climate_data['temperature_nasa'][-1]
-                            st.info(f"📊 Latest: {latest.value}°C ({latest.timestamp.strftime('%Y-%m-%d')})")
+                            metadata = temp_figure.metadata
+                            
+                            col1, col2, col3 = st.columns(3)
+                            with col1:
+                                st.metric("Latest Value", f"{latest.value:.3f}°C", 
+                                         f"{latest.timestamp.strftime('%Y-%m-%d')}")
+                            with col2:
+                                st.metric("All-Time Trend", f"{metadata['all_time_trend']:.4f}°C/year",
+                                         "Significant" if metadata['all_time_significance'] else "Not Significant")
+                            with col3:
+                                st.metric("Time Span", f"{metadata['time_span_years']:.1f} years",
+                                         f"{metadata['data_points']} data points")
                         else:
                             st.error("❌ No temperature data available")
                     except Exception as e:
@@ -240,18 +257,33 @@ def living_figures_tab(enable_climate: bool, enable_ai: bool):
                         climate_data = data_sources.get_climate_data()
                         
                         if 'co2_noaa' in climate_data and climate_data['co2_noaa']:
-                            # Create CO2 figure
-                            co2_figure = figure_generator.create_climate_figure("co2", climate_data['co2_noaa'])
+                            # Create enhanced CO2 figure with time series analysis
+                            co2_figure = enhanced_generator.create_standardized_climate_figure(
+                                "co2", 
+                                climate_data['co2_noaa'],
+                                time_periods=['all', 'recent_10_years', 'recent_5_years', 'recent_2_years']
+                            )
                             
                             st.success(f"✅ Loaded {len(climate_data['co2_noaa'])} CO₂ data points")
                             
-                            # Display the figure
-                            st.subheader("🌍 Atmospheric CO₂ Concentration")
-                            st.components.v1.html(co2_figure.html_content, height=500)
+                            # Display enhanced figure
+                            st.subheader("🌍 Atmospheric CO₂ Concentration - Enhanced Analysis")
+                            st.components.v1.html(co2_figure.html_content, height=800)
                             
-                            # Show data info
+                            # Show enhanced data info
                             latest = climate_data['co2_noaa'][-1]
-                            st.info(f"📊 Latest: {latest.value} {latest.unit} ({latest.timestamp.strftime('%Y-%m-%d')})")
+                            metadata = co2_figure.metadata
+                            
+                            col1, col2, col3 = st.columns(3)
+                            with col1:
+                                st.metric("Latest Value", f"{latest.value:.2f} {latest.unit}", 
+                                         f"{latest.timestamp.strftime('%Y-%m-%d')}")
+                            with col2:
+                                st.metric("All-Time Trend", f"{metadata['all_time_trend']:.2f} ppm/year",
+                                         "Significant" if metadata['all_time_significance'] else "Not Significant")
+                            with col3:
+                                st.metric("Time Span", f"{metadata['time_span_years']:.1f} years",
+                                         f"{metadata['data_points']} data points")
                         else:
                             st.error("❌ No CO₂ data available")
                     except Exception as e:
@@ -277,18 +309,33 @@ def living_figures_tab(enable_climate: bool, enable_ai: bool):
                         ai_data = data_sources.get_ai_data()
                         
                         if 'imagenet_pwc' in ai_data and ai_data['imagenet_pwc']:
-                            # Create ImageNet figure
-                            imagenet_figure = figure_generator.create_ai_figure("imagenet_accuracy", ai_data['imagenet_pwc'])
+                            # Create enhanced ImageNet figure with time series analysis
+                            imagenet_figure = enhanced_generator.create_standardized_ai_figure(
+                                "imagenet_accuracy", 
+                                ai_data['imagenet_pwc'],
+                                time_periods=['all', 'recent_10_years', 'recent_5_years']
+                            )
                             
                             st.success(f"✅ Loaded {len(ai_data['imagenet_pwc'])} ImageNet data points")
                             
-                            # Display the figure
-                            st.subheader("📈 ImageNet Classification Accuracy Evolution")
-                            st.components.v1.html(imagenet_figure.html_content, height=500)
+                            # Display enhanced figure
+                            st.subheader("📈 ImageNet Classification Accuracy Evolution - Enhanced Analysis")
+                            st.components.v1.html(imagenet_figure.html_content, height=800)
                             
-                            # Show data info
+                            # Show enhanced data info
                             latest = ai_data['imagenet_pwc'][-1]
-                            st.info(f"📊 Latest: {latest.model_name} ({latest.accuracy}% accuracy)")
+                            metadata = imagenet_figure.metadata
+                            
+                            col1, col2, col3 = st.columns(3)
+                            with col1:
+                                st.metric("Latest Model", f"{latest.model_name}", 
+                                         f"{latest.accuracy}% accuracy")
+                            with col2:
+                                st.metric("Accuracy Improvement", f"{metadata['accuracy_improvement']:.1f}%",
+                                         f"Over {metadata['time_span_years']:.1f} years")
+                            with col3:
+                                st.metric("Parameter Growth", f"{metadata['parameter_growth']:.1f}x",
+                                         f"From {ai_data['imagenet_pwc'][0].parameters:,} to {latest.parameters:,}")
                         else:
                             st.error("❌ No ImageNet data available")
                     except Exception as e:
