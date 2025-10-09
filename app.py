@@ -28,7 +28,7 @@ try:
     from src.pdf_processor import PDFProcessor
     from src.data_sources import DataSourceRegistry
     from src.living_figures import LivingFigureGenerator
-from src.enhanced_figures import EnhancedFigureGenerator
+    from src.enhanced_figures import EnhancedFigureGenerator
     from src.ai_analyzer import AIAnalyzer
     from src.utils.visualization import create_dashboard
 except ImportError as e:
