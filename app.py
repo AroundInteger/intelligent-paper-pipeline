@@ -227,7 +227,7 @@ def living_figures_tab(enable_climate: bool, enable_ai: bool):
                             
                             # Display enhanced figure
                             st.subheader("🌡️ Global Surface Temperature Anomaly - Enhanced Analysis")
-                            st.components.v1.html(temp_figure.html_content, height=800)
+                            st.components.v1.html(temp_figure.html_content, height=900)
                             
                             # Show enhanced data info
                             latest = climate_data['temperature_nasa'][-1]
@@ -268,7 +268,7 @@ def living_figures_tab(enable_climate: bool, enable_ai: bool):
                             
                             # Display enhanced figure
                             st.subheader("🌍 Atmospheric CO₂ Concentration - Enhanced Analysis")
-                            st.components.v1.html(co2_figure.html_content, height=800)
+                            st.components.v1.html(co2_figure.html_content, height=900)
                             
                             # Show enhanced data info
                             latest = climate_data['co2_noaa'][-1]
@@ -320,7 +320,7 @@ def living_figures_tab(enable_climate: bool, enable_ai: bool):
                             
                             # Display enhanced figure
                             st.subheader("📈 ImageNet Classification Accuracy Evolution - Enhanced Analysis")
-                            st.components.v1.html(imagenet_figure.html_content, height=800)
+                            st.components.v1.html(imagenet_figure.html_content, height=900)
                             
                             # Show enhanced data info
                             latest = ai_data['imagenet_pwc'][-1]

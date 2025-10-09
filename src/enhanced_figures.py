@@ -215,12 +215,13 @@ class EnhancedFigureGenerator:
         
         colors = self.COLOR_SCHEMES['climate']
         
-        # Create subplots
+        # Create subplots with better spacing
         fig = make_subplots(
             rows=2, cols=1,
             subplot_titles=('Global Surface Temperature Anomaly', 'Trend Analysis'),
-            vertical_spacing=0.1,
-            row_heights=[0.7, 0.3]
+            vertical_spacing=0.15,  # Increased spacing
+            row_heights=[0.65, 0.35],  # Adjusted proportions
+            specs=[[{"secondary_y": False}], [{"secondary_y": False}]]
         )
         
         # Main temperature plot
@@ -299,38 +300,41 @@ class EnhancedFigureGenerator:
             row=2, col=1
         )
         
-        # Update layout
+        # Update layout with better spacing
         fig.update_layout(
             title={
                 'text': 'Global Surface Temperature Anomaly - Living Figure',
                 'x': 0.5,
                 'xanchor': 'center',
-                'font': {'size': 20}
+                'font': {'size': 18},
+                'y': 0.95  # Position title higher
             },
             template=self.standard_template,
-            height=800,
+            height=900,  # Increased height for better spacing
             showlegend=True,
             legend=dict(
                 orientation="h",
-                yanchor="bottom",
-                y=1.02,
-                xanchor="right",
-                x=1
+                yanchor="top",
+                y=-0.15,  # Position legend below the figure
+                xanchor="center",
+                x=0.5,
+                font=dict(size=10)
             ),
+            margin=dict(t=80, b=80, l=60, r=60),  # Add margins for better spacing
             annotations=[
                 dict(
-                    x=0.02, y=0.98,
+                    x=0.02, y=0.02,
                     xref='paper', yref='paper',
                     text=f"Last updated: {datetime.now().strftime('%Y-%m-%d %H:%M')} UTC",
                     showarrow=False,
-                    font=dict(size=10, color='gray')
+                    font=dict(size=9, color='gray')
                 ),
                 dict(
-                    x=0.98, y=0.98,
+                    x=0.98, y=0.02,
                     xref='paper', yref='paper',
                     text=f"Data points: {len(df)}",
                     showarrow=False,
-                    font=dict(size=10, color='gray')
+                    font=dict(size=9, color='gray')
                 )
             ]
         )
@@ -376,12 +380,13 @@ class EnhancedFigureGenerator:
         
         colors = self.COLOR_SCHEMES['climate']
         
-        # Create subplots
+        # Create subplots with better spacing
         fig = make_subplots(
             rows=2, cols=1,
             subplot_titles=('Atmospheric CO₂ Concentration at Mauna Loa', 'Annual Growth Rate'),
-            vertical_spacing=0.1,
-            row_heights=[0.7, 0.3]
+            vertical_spacing=0.15,  # Increased spacing
+            row_heights=[0.65, 0.35],  # Adjusted proportions
+            specs=[[{"secondary_y": False}], [{"secondary_y": False}]]
         )
         
         # Main CO2 plot
@@ -459,38 +464,41 @@ class EnhancedFigureGenerator:
             row=2, col=1
         )
         
-        # Update layout
+        # Update layout with better spacing
         fig.update_layout(
             title={
                 'text': 'Atmospheric CO₂ Concentration - Living Figure',
                 'x': 0.5,
                 'xanchor': 'center',
-                'font': {'size': 20}
+                'font': {'size': 18},
+                'y': 0.95  # Position title higher
             },
             template=self.standard_template,
-            height=800,
+            height=900,  # Increased height for better spacing
             showlegend=True,
             legend=dict(
                 orientation="h",
-                yanchor="bottom",
-                y=1.02,
-                xanchor="right",
-                x=1
+                yanchor="top",
+                y=-0.15,  # Position legend below the figure
+                xanchor="center",
+                x=0.5,
+                font=dict(size=10)
             ),
+            margin=dict(t=80, b=80, l=60, r=60),  # Add margins for better spacing
             annotations=[
                 dict(
-                    x=0.02, y=0.98,
+                    x=0.02, y=0.02,
                     xref='paper', yref='paper',
                     text=f"Last updated: {datetime.now().strftime('%Y-%m-%d %H:%M')} UTC",
                     showarrow=False,
-                    font=dict(size=10, color='gray')
+                    font=dict(size=9, color='gray')
                 ),
                 dict(
-                    x=0.98, y=0.98,
+                    x=0.98, y=0.02,
                     xref='paper', yref='paper',
                     text=f"Data points: {len(df)}",
                     showarrow=False,
-                    font=dict(size=10, color='gray')
+                    font=dict(size=9, color='gray')
                 )
             ]
         )
@@ -536,12 +544,13 @@ class EnhancedFigureGenerator:
         
         colors = self.COLOR_SCHEMES['ai']
         
-        # Create subplots
+        # Create subplots with better spacing
         fig = make_subplots(
             rows=2, cols=1,
             subplot_titles=('ImageNet Classification Accuracy Evolution', 'Model Parameters Over Time'),
-            vertical_spacing=0.1,
-            row_heights=[0.6, 0.4]
+            vertical_spacing=0.15,  # Increased spacing
+            row_heights=[0.6, 0.4],  # Keep proportions for AI data
+            specs=[[{"secondary_y": False}], [{"secondary_y": False}]]
         )
         
         # Main accuracy plot
@@ -611,38 +620,41 @@ class EnhancedFigureGenerator:
             row=2, col=1
         )
         
-        # Update layout
+        # Update layout with better spacing
         fig.update_layout(
             title={
                 'text': 'ImageNet Classification Accuracy Evolution - Living Figure',
                 'x': 0.5,
                 'xanchor': 'center',
-                'font': {'size': 20}
+                'font': {'size': 18},
+                'y': 0.95  # Position title higher
             },
             template=self.standard_template,
-            height=800,
+            height=900,  # Increased height for better spacing
             showlegend=True,
             legend=dict(
                 orientation="h",
-                yanchor="bottom",
-                y=1.02,
-                xanchor="right",
-                x=1
+                yanchor="top",
+                y=-0.15,  # Position legend below the figure
+                xanchor="center",
+                x=0.5,
+                font=dict(size=10)
             ),
+            margin=dict(t=80, b=80, l=60, r=60),  # Add margins for better spacing
             annotations=[
                 dict(
-                    x=0.02, y=0.98,
+                    x=0.02, y=0.02,
                     xref='paper', yref='paper',
                     text=f"Last updated: {datetime.now().strftime('%Y-%m-%d %H:%M')} UTC",
                     showarrow=False,
-                    font=dict(size=10, color='gray')
+                    font=dict(size=9, color='gray')
                 ),
                 dict(
-                    x=0.98, y=0.98,
+                    x=0.98, y=0.02,
                     xref='paper', yref='paper',
                     text=f"Models: {len(df)}",
                     showarrow=False,
-                    font=dict(size=10, color='gray')
+                    font=dict(size=9, color='gray')
                 )
             ]
         )
