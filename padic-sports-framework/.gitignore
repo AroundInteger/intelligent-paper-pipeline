@@ -8,6 +8,10 @@ output/
 figures/
 *.fig
 
+# User datasets (keep examples)
+data/raw/*
+!data/raw/.gitkeep
+
 # OS
 .DS_Store
 Thumbs.db
