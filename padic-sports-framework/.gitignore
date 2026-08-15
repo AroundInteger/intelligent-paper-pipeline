@@ -1,0 +1,13 @@
+# MATLAB
+*.asv
+*.m~
+*.autosave
+
+# Project outputs
+output/
+figures/
+*.fig
+
+# OS
+.DS_Store
+Thumbs.db
